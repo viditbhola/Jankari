@@ -9,27 +9,31 @@
 <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@500;600;700;800&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Jankari Jackpot — tiranga palette on a white app.
-   India saffron #FF9933 = action and prize. India green #138808 = success only.
-   Ashoka Chakra navy = type and knowledge. White = the page.
-   Never the flag itself, and never three equal bands. */
+   India saffron #FF9933 = action and prize. India green = success only.
+   The surfaces are the brand's own ink #141B33 taken down to near-black, so the
+   dark is a deep navy that belongs to the chakra rather than a generic grey.
+   Flag green #138808 is unreadable on near-black, so success is lifted to
+   #2FCB5C - same family, carries on dark. Chakra navy becomes a light azure for
+   the same reason. Never the flag itself, and never three equal bands. */
 :root{
-  --paper:#FBFAF7; --surf:#FFFFFF; --surf2:#F5F3EE; --surf3:#EFECE4;
-  --line:#E8E3D9; --line2:#D6CFC2;
-  --tx:#141B33; --tx2:#5B6480; --tx3:#646D80;
-  --saf:#FF9933; --saf-d:#ED7A14; --saf-tx:#B5540A; --saf-ink:#4A2400; --saf-soft:#FFF3E3; --saf-line:#FFD9AC;
-  --grn:#138808; --grn-tx:#107005; --grn-soft:#E7F4E5; --grn-line:#B6DFB1;
-  --navy:#0A2A66; --navy-soft:#EAEFFA; --navy-line:#C3D2F0;
-  --red:#C62828; --red-soft:#FDEAEA; --red-line:#F3C0C0;
-  --sh1:0 1px 1px rgba(20,27,51,.045), 0 2px 5px -2px rgba(20,27,51,.055);
-  --sh2:0 1px 1px rgba(20,27,51,.05), 0 3px 8px -3px rgba(20,27,51,.09),
-        0 10px 26px -14px rgba(20,27,51,.22);
-  --sh3:0 16px 36px -12px rgba(20,27,51,.2);
-  --sh-in:inset 0 1px 2px rgba(20,27,51,.055), inset 0 0 0 1px rgba(20,27,51,.035);
-  --sh-saf:0 1px 2px rgba(74,36,0,.2), 0 8px 18px -10px rgba(237,122,20,.7);
-  --lift:inset 0 1px 0 rgba(255,255,255,.5);
+  --paper:#080B14; --surf:#111728; --surf2:#171E33; --surf3:#202842;
+  --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.15);
+  --tx:#F1F4FB; --tx2:#A8B1C9; --tx3:#8089A3;
+  --saf:#FF9933; --saf-d:#F0820F; --saf-tx:#FFB45C; --saf-ink:#2A1400;
+  --saf-soft:rgba(255,153,51,.13); --saf-line:rgba(255,153,51,.35);
+  --grn:#2FCB5C; --grn-tx:#5CE086; --grn-soft:rgba(47,203,92,.13); --grn-line:rgba(47,203,92,.32);
+  --gold-a:#FFE3AC; --gold-b:#FFB347; --gold-c:#E8860D;
+  --navy:#93B2FF; --navy-soft:rgba(147,178,255,.12); --navy-line:rgba(147,178,255,.3);
+  --red:#FF7070; --red-soft:rgba(255,112,112,.13); --red-line:rgba(255,112,112,.3);
+  --sh1:0 1px 2px rgba(0,0,0,.45);
+  --sh2:0 2px 6px rgba(0,0,0,.5), 0 16px 36px -18px rgba(0,0,0,.9);
+  --sh3:0 24px 60px -20px rgba(0,0,0,.85);
+  --sh-in:inset 0 1px 3px rgba(0,0,0,.55);
+  --sh-saf:0 1px 2px rgba(0,0,0,.5), 0 10px 28px -12px rgba(255,153,51,.55);
+  --lift:inset 0 1px 0 rgba(255,255,255,.08);
   --brand:"Anek Devanagari",system-ui,sans-serif;
   --body:"Mukta","Anek Devanagari",system-ui,sans-serif;
-  color-scheme:light;
+  color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -52,12 +56,12 @@ body{
 .bar button:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 
 .device{width:392px;flex:none;border-radius:50px;padding:11px;
-  background:linear-gradient(160deg,#C9CEDC,#8A93A8 30%,#4A5368);
-  box-shadow:0 2px 2px rgba(255,255,255,.55) inset, var(--sh3), 0 0 0 1px rgba(20,27,51,.14)}
+  background:linear-gradient(160deg,#3C4457,#1E2433 32%,#0B0F1A);
+  box-shadow:0 1px 1px rgba(255,255,255,.14) inset, var(--sh3), 0 0 0 1px rgba(0,0,0,.6)}
 .screen{position:relative;height:838px;border-radius:40px;overflow:hidden;
   background:var(--paper);display:flex;flex-direction:column}
 .screen::after{content:"";position:absolute;inset:0;border-radius:40px;pointer-events:none;
-  box-shadow:0 0 0 1px rgba(20,27,51,.09) inset}
+  box-shadow:0 0 0 1px rgba(255,255,255,.07) inset}
 
 .sb{display:flex;justify-content:space-between;align-items:center;padding:13px 24px 6px;
   font:600 13.5px/1 var(--body);flex:none;z-index:4;color:var(--tx)}
@@ -69,7 +73,7 @@ body{
   animation:in .26s cubic-bezier(.22,.8,.3,1)}
 .view:not(.stage)::before{content:"";position:absolute;left:50%;top:-130px;z-index:0;
   width:360px;height:200px;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(ellipse at center,rgba(255,153,51,.08),rgba(255,153,51,0) 72%)}
+  background:radial-gradient(ellipse at center,rgba(255,153,51,.16),rgba(255,153,51,0) 72%)}
 #v-learn::before{display:none}
 .view>*{position:relative;z-index:1}
 .view[hidden]{display:none}
@@ -96,27 +100,28 @@ body{
   font:600 11.5px/1.35 var(--body);white-space:nowrap;
   background:var(--surf2);color:var(--tx2);border:1px solid var(--line)}
 .chip.saf{background:var(--saf-soft);color:var(--saf-tx);border-color:var(--saf-line)}
-.chip.pro{background:var(--saf-tx);color:#FFF;border-color:transparent;letter-spacing:.07em;
+.chip.pro{background:var(--saf);color:var(--saf-ink);border-color:transparent;letter-spacing:.07em;
   font:700 9.5px/1.4 var(--body);padding:4px 8px;text-transform:uppercase}
 .chip.grn{background:var(--grn-soft);color:var(--grn-tx);border-color:var(--grn-line)}
 .chip.ink{background:var(--navy-soft);color:var(--navy);border-color:var(--navy-line)}
 .chip.red{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
 
 .card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:17px;
-  box-shadow:0 1px 1px rgba(20,27,51,.035)}
+  box-shadow:var(--lift),var(--sh1)}
 .card.flat{background:var(--surf2);box-shadow:none}
 /* key: the one surface that matters on a screen. Gradient hairline, no extra element. */
 .card.key{position:relative;border:0;border-radius:22px;box-shadow:var(--sh2)}
-.card.key.win::before{background:linear-gradient(180deg,rgba(19,136,8,.5),rgba(20,27,51,.1) 50%,rgba(20,27,51,.06))}
+.card.key.win::before{background:linear-gradient(180deg,rgba(47,203,92,.8),rgba(255,255,255,.1) 50%,rgba(255,255,255,.04))}
 .card.key::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  background:linear-gradient(180deg,rgba(255,153,51,.6),rgba(20,27,51,.11) 48%,rgba(20,27,51,.07));
+  background:linear-gradient(180deg,rgba(255,153,51,.75),rgba(255,255,255,.12) 46%,rgba(255,255,255,.05));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 /* inset: what you fill in or read as fine print. Recessed, never raised. */
 .card.in{background:var(--surf2);border-color:transparent;box-shadow:var(--sh-in)}
-.card.saf{background:linear-gradient(158deg,var(--saf-soft),var(--surf) 62%);
+.card.saf{background:linear-gradient(158deg,rgba(255,153,51,.17),var(--surf) 64%),var(--surf);
   border-color:var(--saf-line);box-shadow:var(--sh2)}
-.card.ink{background:linear-gradient(158deg,var(--navy-soft),var(--surf) 62%);border-color:var(--navy-line)}
+.card.ink{background:linear-gradient(158deg,var(--navy-soft),var(--surf) 62%),var(--surf);
+  border-color:var(--navy-line)}
 .card.grn{background:var(--grn-soft);border-color:var(--grn-line);box-shadow:none}
 
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:58px;
@@ -160,6 +165,24 @@ body{
   font-size:34px;color:var(--tx)}
 .disp.sm{font-size:26px;letter-spacing:-.03em}
 .rupee{font-size:.66em;font-weight:600;letter-spacing:0;opacity:.75;margin-right:.04em}
+/* Gold is not a new hue: it is saffron pulled to its light and dark ends, so
+   the jackpot reads as metal without importing a colour the flag does not have. */
+.gold{background:linear-gradient(170deg,var(--gold-a),var(--gold-b) 46%,var(--gold-c));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+/* A live counter has to actually be live, or it is a picture of one. */
+.live{display:inline-flex;align-items:center;gap:6px}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grn);flex:none;
+  animation:pulse 2s ease-out infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(47,203,92,.5)}
+  70%{box-shadow:0 0 0 7px rgba(47,203,92,0)}
+  100%{box-shadow:0 0 0 0 rgba(47,203,92,0)}}
+/* The bet slip: the action stays under the thumb while the page moves past it. */
+.dock{position:sticky;bottom:0;z-index:6;margin:2px -18px 0;padding:14px 18px 16px;
+  background:linear-gradient(180deg,rgba(8,11,20,0),rgba(8,11,20,.9) 30%,var(--paper) 62%);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dock .sub{display:block;text-align:center;font:500 11.5px/1 var(--body);
+  color:var(--tx3);margin-top:9px}
 .lab{font:600 10.5px/1.4 var(--body);letter-spacing:.085em;text-transform:uppercase;color:var(--tx3)}
 .mut{color:var(--tx2)}
 .r{display:flex;align-items:center}.sp{justify-content:space-between}
@@ -174,17 +197,18 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
 
 .nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 6px 2px;
   background:var(--surf);border-top:1px solid var(--line);z-index:3;
-  box-shadow:0 -1px 0 rgba(255,255,255,.7) inset, 0 -8px 20px -14px rgba(20,27,51,.3)}
+  box-shadow:0 -1px 0 rgba(255,255,255,.06) inset, 0 -12px 28px -14px rgba(0,0,0,.8)}
 .nav button{background:none;border:0;cursor:pointer;padding:5px 0 3px;display:flex;
   flex-direction:column;align-items:center;gap:5px;font:500 10.5px/1 var(--body);
   color:var(--tx3);font-family:var(--body)}
 .nav button .pill{width:52px;height:29px;border-radius:99px;display:grid;place-items:center}
 .nav button[aria-selected="true"]{color:var(--saf-tx)}
 .nav button[aria-selected="true"] .pill{background:var(--saf-soft);
-  box-shadow:inset 0 1px 2px rgba(181,84,10,.16)}
+  box-shadow:inset 0 0 0 1px rgba(255,153,51,.25)}
 .nav button:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-radius:8px}
 
-.stage{background:radial-gradient(92% 40% at 50% -4%, var(--saf-soft), transparent 66%),var(--paper)}
+.stage{background:radial-gradient(90% 38% at 50% -6%, rgba(255,153,51,.2), transparent 68%),
+  radial-gradient(70% 30% at 50% 104%, rgba(147,178,255,.07), transparent 70%),var(--paper)}
 .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surf);
   border:1px solid var(--line);border-radius:17px;padding:15px 16px;cursor:pointer;color:var(--tx);
   font:500 15.5px/1.35 var(--body);font-family:var(--body);
@@ -193,7 +217,7 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
   display:grid;place-items:center;font:700 12.5px/1 var(--body);flex:none;
   box-shadow:var(--sh-in)}
 .opt:active{border-color:var(--saf);background:var(--saf-soft);transform:scale(.985);
-  box-shadow:inset 0 1px 3px rgba(74,36,0,.12)}
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
 .opt:focus-visible{outline:2px solid var(--saf-d);outline-offset:2px}
 
 .ring{position:relative;width:138px;height:138px;margin:0 auto}
@@ -204,8 +228,8 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
 .lb .pos{width:26px;text-align:center;font:700 14px/1 var(--body);color:var(--tx3)}
 .lb .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
   font:700 13px/1 var(--body);color:#FFF;position:relative;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 5px rgba(20,27,51,.2),
-    0 1px 2px rgba(20,27,51,.16)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 -3px 7px rgba(0,0,0,.35),
+    0 1px 3px rgba(0,0,0,.5)}
 .lb .sc{font-variant-numeric:tabular-nums}
 .lb .sc b{font:700 15px/1.25 var(--brand);letter-spacing:-.02em;display:block}
 .lb .nm{flex:1;min-width:0}
@@ -213,10 +237,10 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
 .lb .nm span{font:400 12px/1.3 var(--body);color:var(--tx3)}
 .lb .sc{text-align:right;font:600 13.5px/1.3 var(--body)}
 .lb .sc span{display:block;font:400 11.5px/1.3 var(--body);color:var(--tx3)}
-.me{position:relative;background:linear-gradient(150deg,#FFF4E6,var(--surf) 78%);border:0;
+.me{position:relative;background:linear-gradient(150deg,rgba(255,153,51,.22),var(--surf) 76%),var(--surf2);border:0;
   border-radius:18px;padding:15px 15px;margin:0 -3px;box-shadow:var(--sh2)}
 .me::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  background:linear-gradient(170deg,rgba(255,153,51,.85),rgba(255,153,51,.25) 60%,rgba(20,27,51,.08));
+  background:linear-gradient(170deg,rgba(255,180,92,.95),rgba(255,153,51,.35) 58%,rgba(255,255,255,.07));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .me .pos{font:700 17px/1 var(--brand);color:var(--saf-tx);letter-spacing:-.02em}
@@ -334,15 +358,18 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
         <div class="mut" style="font-size:13.5px;margin-top:5px">Fundamental Rights &middot; 10 questions &middot; 6 seconds each</div>
         <div class="r sp" style="border-top:1px solid var(--saf-line);margin-top:17px;padding-top:14px">
           <span class="chip grn"><svg class="ic s"><use href="#i-check"/></svg>Questions ready</span>
-          <span style="font-size:12.5px" class="mut">18,432 waiting</span></div>
+          <span class="mut live" style="font-size:12.5px"><b id="wait-n"
+            style="font-weight:700;color:var(--tx)">18,432</b>&nbsp;waiting</span></div>
       </div>
 
-      <button class="btn pri" data-go="wait" style="margin:2px 0 6px">Join the 8 pm quiz</button>
+      <div class="dock">
+        <button class="btn pri" data-go="wait">Join the 8 pm quiz</button>
+        <span class="sub">Free to enter &middot; prizes paid to UPI</span></div>
 
       <div class="art" style="height:152px" data-go="learn">
         <svg viewBox="0 0 320 152" preserveAspectRatio="none">
           <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#123A86"/><stop offset="1" stop-color="#061640"/></linearGradient></defs>
+            <stop offset="0" stop-color="#1E4FA8"/><stop offset="1" stop-color="#0C1D44"/></linearGradient></defs>
           <rect width="320" height="152" fill="url(#gA)"/>
           <g stroke="#FFFFFF" stroke-opacity=".1"><path d="M0 38h320M0 76h320M0 114h320"/></g>
           <g transform="translate(252 50)" stroke="#FF9933" fill="none">
@@ -367,7 +394,8 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
         <div class="row" data-go="prizes">
           <div class="ib"><svg class="ic s"><use href="#i-trophy"/></svg></div>
           <div class="gr"><span class="t">Tonight&rsquo;s prizes</span>
-            <span class="s">&#8377;5,000 &middot; &#8377;2,000 &middot; &#8377;500</span></div>
+            <span class="s gold" style="font:700 14px/1.3 var(--brand);letter-spacing:-.01em">
+              &#8377;5,000 &middot; &#8377;2,000 &middot; &#8377;500</span></div>
           <svg class="ic" style="color:var(--tx3)"><use href="#i-chev"/></svg></div>
         <div class="row" data-go="ranks">
           <div class="ib"><svg class="ic s"><use href="#i-chart"/></svg></div>
@@ -453,13 +481,13 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
       <div class="card saf" style="text-align:center;padding-top:22px">
         <div class="ring">
           <svg width="138" height="138" viewBox="0 0 138 138">
-            <g transform="translate(69 69)" stroke="#0A2A66" stroke-opacity=".12" fill="none" stroke-width="1.2">
+            <g transform="translate(69 69)" stroke="#93B2FF" stroke-opacity=".16" fill="none" stroke-width="1.2">
               <circle r="46"/>
               <path d="M0-46V-36M0 46V36M-46 0h10M46 0H36"/>
               <path d="M-32.5-32.5l7-7M32.5 32.5l-7-7M-32.5 32.5l7 7M32.5-32.5l-7 7"/>
               <path d="M-17.6-42.5l3.8-9.2M17.6 42.5l-3.8 9.2M-42.5 17.6l-9.2 3.8M42.5-17.6l9.2-3.8"/>
             </g>
-            <circle cx="69" cy="69" r="57" fill="none" stroke="#E8E3D9" stroke-width="10"/>
+            <circle cx="69" cy="69" r="57" fill="none" stroke="#242C44" stroke-width="10"/>
             <circle cx="69" cy="69" r="57" fill="none" stroke="#FF9933" stroke-width="10"
               stroke-linecap="round" stroke-dasharray="358" stroke-dashoffset="71.6"
               transform="rotate(-90 69 69)"/>
@@ -544,19 +572,19 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
           <span class="nm"><b>Anjali M.</b><span>Lucknow, UP</span></span>
           <span class="sc">10/10<span>24.9s</span></span></div>
         <div class="lb"><span class="pos">4</span>
-          <span class="av" style="background:#0A2A66">SV</span>
+          <span class="av" style="background:linear-gradient(140deg,#3E5AA8,#223766)">SV</span>
           <span class="nm"><b>Suresh V.</b><span>Nagpur, Maharashtra</span></span>
           <span class="sc">9/10<span>25.4s</span></span></div>
         <div class="lb"><span class="pos">5</span>
-          <span class="av" style="background:#0A2A66">NB</span>
+          <span class="av" style="background:linear-gradient(140deg,#4A6BBF,#27406F)">NB</span>
           <span class="nm"><b>Neha B.</b><span>Patna, Bihar</span></span>
           <span class="sc">9/10<span>31.2s</span></span></div>
         <div class="lb"><span class="pos">6</span>
-          <span class="av" style="background:#0A2A66">AK</span>
+          <span class="av" style="background:linear-gradient(140deg,#365196,#1E3159)">AK</span>
           <span class="nm"><b>Amit K.</b><span>Jaipur, Rajasthan</span></span>
           <span class="sc">9/10<span>31.9s</span></span></div>
         <div class="lb"><span class="pos">7</span>
-          <span class="av" style="background:#0A2A66">DS</span>
+          <span class="av" style="background:linear-gradient(140deg,#44619F,#24395F)">DS</span>
           <span class="nm"><b>Divya S.</b><span>Kochi, Kerala</span></span>
           <span class="sc">9/10<span>36.8s</span></span></div>
       </div>
@@ -582,7 +610,7 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
     <div class="art" style="height:214px;border-radius:0;border:0;flex:none">
       <svg viewBox="0 0 392 214" preserveAspectRatio="none">
         <defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#123A86"/><stop offset="1" stop-color="#050F2E"/></linearGradient></defs>
+          <stop offset="0" stop-color="#1E4FA8"/><stop offset="1" stop-color="#0B1A3E"/></linearGradient></defs>
         <rect width="392" height="214" fill="url(#gB)"/>
         <g stroke="#FFFFFF" stroke-opacity=".09"><path d="M0 54h392M0 108h392M0 162h392"/></g>
         <g transform="translate(305 70)" stroke="#FF9933" fill="none">
@@ -1064,6 +1092,16 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
     if(g.tagName!=='BUTTON'&&!g.hasAttribute('tabindex')){
       g.setAttribute('tabindex','0');g.setAttribute('role','button');}
   });
+
+  // a waiting-room counter that never moves is a picture of a waiting room
+  var wn=document.getElementById('wait-n'), wv=18432;
+  if(wn && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    setInterval(function(){
+      if(current!=='home') return;
+      wv += Math.floor(Math.random()*7)+1;
+      wn.textContent = wv.toLocaleString('en-IN');
+    }, 2600);
+  }
 
   // the 6-second bar really depletes — it is the whole point of that screen
   var bar=document.getElementById('qbar'),qn=document.getElementById('qn'),w=100,q=4;
