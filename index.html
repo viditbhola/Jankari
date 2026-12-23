@@ -20,10 +20,13 @@
   --grn:#138808; --grn-tx:#107005; --grn-soft:#E7F4E5; --grn-line:#B6DFB1;
   --navy:#0A2A66; --navy-soft:#EAEFFA; --navy-line:#C3D2F0;
   --red:#C62828; --red-soft:#FDEAEA; --red-line:#F3C0C0;
-  --sh1:0 1px 2px rgba(20,27,51,.05), 0 1px 3px rgba(20,27,51,.04);
-  --sh2:0 4px 14px -2px rgba(20,27,51,.08), 0 1px 3px rgba(20,27,51,.05);
+  --sh1:0 1px 1px rgba(20,27,51,.045), 0 2px 5px -2px rgba(20,27,51,.055);
+  --sh2:0 1px 1px rgba(20,27,51,.05), 0 3px 8px -3px rgba(20,27,51,.09),
+        0 10px 26px -14px rgba(20,27,51,.22);
   --sh3:0 16px 36px -12px rgba(20,27,51,.2);
-  --sh-saf:0 10px 24px -9px rgba(237,122,20,.65);
+  --sh-in:inset 0 1px 2px rgba(20,27,51,.055), inset 0 0 0 1px rgba(20,27,51,.035);
+  --sh-saf:0 1px 2px rgba(74,36,0,.2), 0 8px 18px -10px rgba(237,122,20,.7);
+  --lift:inset 0 1px 0 rgba(255,255,255,.5);
   --brand:"Anek Devanagari",system-ui,sans-serif;
   --body:"Mukta","Anek Devanagari",system-ui,sans-serif;
   color-scheme:light;
@@ -62,7 +65,13 @@ body{
 .gb{flex:none;display:grid;place-items:center;padding:7px 0 9px;z-index:4}
 .gb i{display:block;width:118px;height:4px;border-radius:3px;background:var(--line2)}
 
-.view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;animation:in .22s ease-out}
+.view{flex:1;min-height:0;display:flex;flex-direction:column;position:relative;
+  animation:in .26s cubic-bezier(.22,.8,.3,1)}
+.view:not(.stage)::before{content:"";position:absolute;left:50%;top:-130px;z-index:0;
+  width:360px;height:200px;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(255,153,51,.08),rgba(255,153,51,0) 72%)}
+#v-learn::before{display:none}
+.view>*{position:relative;z-index:1}
 .view[hidden]{display:none}
 @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 18px;
@@ -83,15 +92,28 @@ body{
 .ic.l{width:26px;height:26px}
 
 .chip{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;
+  box-shadow:var(--lift);
   font:600 11.5px/1.35 var(--body);white-space:nowrap;
   background:var(--surf2);color:var(--tx2);border:1px solid var(--line)}
 .chip.saf{background:var(--saf-soft);color:var(--saf-tx);border-color:var(--saf-line)}
+.chip.pro{background:var(--saf-tx);color:#FFF;border-color:transparent;letter-spacing:.07em;
+  font:700 9.5px/1.4 var(--body);padding:4px 8px;text-transform:uppercase}
 .chip.grn{background:var(--grn-soft);color:var(--grn-tx);border-color:var(--grn-line)}
 .chip.ink{background:var(--navy-soft);color:var(--navy);border-color:var(--navy-line)}
 .chip.red{background:var(--red-soft);color:var(--red);border-color:var(--red-line)}
 
-.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--sh1)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:17px;
+  box-shadow:0 1px 1px rgba(20,27,51,.035)}
 .card.flat{background:var(--surf2);box-shadow:none}
+/* key: the one surface that matters on a screen. Gradient hairline, no extra element. */
+.card.key{position:relative;border:0;border-radius:22px;box-shadow:var(--sh2)}
+.card.key.win::before{background:linear-gradient(180deg,rgba(19,136,8,.5),rgba(20,27,51,.1) 50%,rgba(20,27,51,.06))}
+.card.key::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(180deg,rgba(255,153,51,.6),rgba(20,27,51,.11) 48%,rgba(20,27,51,.07));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+/* inset: what you fill in or read as fine print. Recessed, never raised. */
+.card.in{background:var(--surf2);border-color:transparent;box-shadow:var(--sh-in)}
 .card.saf{background:linear-gradient(158deg,var(--saf-soft),var(--surf) 62%);
   border-color:var(--saf-line);box-shadow:var(--sh2)}
 .card.ink{background:linear-gradient(158deg,var(--navy-soft),var(--surf) 62%);border-color:var(--navy-line)}
@@ -99,16 +121,22 @@ body{
 
 .btn{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:58px;
   border:0;border-radius:17px;cursor:pointer;font:700 16px/1 var(--body);font-family:var(--body)}
-.btn.pri{background:linear-gradient(170deg,var(--saf),var(--saf-d));color:var(--saf-ink);
+.btn.pri{background:linear-gradient(180deg,#FFAC58,var(--saf) 40%,#F3820F);color:var(--saf-ink);
+  font-weight:700;letter-spacing:-.005em;
   box-shadow:var(--sh-saf),0 1px 0 rgba(255,255,255,.45) inset}
-.btn.gho{background:var(--surf);color:var(--tx);border:1px solid var(--line2);box-shadow:var(--sh1)}
-.btn.out{background:transparent;color:var(--tx2);border:1px solid var(--line2)}
+.btn.gho{background:var(--surf);color:var(--tx);border:1px solid var(--line2);
+  box-shadow:var(--lift),var(--sh1)}
+.btn.out{background:transparent;color:var(--tx2);border:1px solid var(--line);font-weight:500}
+.btn.txt{background:none;border:0;box-shadow:none;color:var(--tx2);height:46px;font-weight:600}
 .btn[disabled]{background:var(--surf3);color:var(--tx3);box-shadow:none;cursor:default}
 .btn:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
 .btn:active:not([disabled]){transform:translateY(1px)}
 
-.sig{height:7px;border-radius:4px;background:var(--surf3);overflow:hidden}
-.sig>i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--saf-d),var(--saf))}
+.sig{height:7px;border-radius:4px;background:var(--surf3);overflow:hidden;
+  box-shadow:inset 0 1px 2px rgba(20,27,51,.09)}
+.sig>i{display:block;height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--saf-d),var(--saf));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .sig.g>i{background:linear-gradient(90deg,#0E6B06,var(--grn))}
 .sig.thin{height:4px}
 .sig.tall{height:10px;border-radius:6px}
@@ -120,12 +148,19 @@ body{
 .row+.row{border-top:1px solid var(--line)}
 .row .gr{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
 .row .t{font:500 15px/1.3 var(--body)}
+.row .t.amt{font:700 19px/1.2 var(--brand);letter-spacing:-.025em}
 .row .s{font:400 12.5px/1.35 var(--body);color:var(--tx2)}
-.row .ib{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
-  background:var(--surf2);color:var(--tx2);flex:none;border:1px solid var(--line)}
+.row{gap:14px}
+.row .ib{width:26px;height:26px;display:grid;place-items:center;color:var(--tx3);flex:none}
+.row .ib .ic{width:20px;height:20px;stroke-width:1.6}
+.row[data-go]:active{opacity:.62}
 
 .num{font-family:var(--brand);font-weight:700;letter-spacing:-.025em;line-height:1}
-.lab{font:600 11px/1.4 var(--body);letter-spacing:.11em;text-transform:uppercase;color:var(--tx3)}
+.disp{font-family:var(--brand);font-weight:700;letter-spacing:-.035em;line-height:.94;
+  font-size:34px;color:var(--tx)}
+.disp.sm{font-size:26px;letter-spacing:-.03em}
+.rupee{font-size:.66em;font-weight:600;letter-spacing:0;opacity:.75;margin-right:.04em}
+.lab{font:600 10.5px/1.4 var(--body);letter-spacing:.085em;text-transform:uppercase;color:var(--tx3)}
 .mut{color:var(--tx2)}
 .r{display:flex;align-items:center}.sp{justify-content:space-between}
 .c{display:flex;flex-direction:column}
@@ -138,22 +173,27 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
 .art .ov{position:absolute;left:15px;right:15px;bottom:13px;color:#FFF}
 
 .nav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 6px 2px;
-  background:var(--surf);border-top:1px solid var(--line);z-index:3}
+  background:var(--surf);border-top:1px solid var(--line);z-index:3;
+  box-shadow:0 -1px 0 rgba(255,255,255,.7) inset, 0 -8px 20px -14px rgba(20,27,51,.3)}
 .nav button{background:none;border:0;cursor:pointer;padding:5px 0 3px;display:flex;
   flex-direction:column;align-items:center;gap:5px;font:500 10.5px/1 var(--body);
   color:var(--tx3);font-family:var(--body)}
 .nav button .pill{width:52px;height:29px;border-radius:99px;display:grid;place-items:center}
 .nav button[aria-selected="true"]{color:var(--saf-tx)}
-.nav button[aria-selected="true"] .pill{background:var(--saf-soft)}
+.nav button[aria-selected="true"] .pill{background:var(--saf-soft);
+  box-shadow:inset 0 1px 2px rgba(181,84,10,.16)}
 .nav button:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-radius:8px}
 
 .stage{background:radial-gradient(92% 40% at 50% -4%, var(--saf-soft), transparent 66%),var(--paper)}
 .opt{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:var(--surf);
-  border:1.5px solid var(--line2);border-radius:17px;padding:15px 16px;cursor:pointer;color:var(--tx);
-  font:500 15.5px/1.35 var(--body);font-family:var(--body);box-shadow:var(--sh1)}
-.opt .k{width:27px;height:27px;border-radius:9px;background:var(--surf2);color:var(--tx2);
-  display:grid;place-items:center;font:700 12.5px/1 var(--body);flex:none;border:1px solid var(--line)}
-.opt:active{border-color:var(--saf);background:var(--saf-soft)}
+  border:1px solid var(--line);border-radius:17px;padding:15px 16px;cursor:pointer;color:var(--tx);
+  font:500 15.5px/1.35 var(--body);font-family:var(--body);
+  box-shadow:var(--lift),var(--sh1);transition:transform .12s ease,box-shadow .12s ease}
+.opt .k{width:27px;height:27px;border-radius:9px;background:var(--surf2);color:var(--tx3);
+  display:grid;place-items:center;font:700 12.5px/1 var(--body);flex:none;
+  box-shadow:var(--sh-in)}
+.opt:active{border-color:var(--saf);background:var(--saf-soft);transform:scale(.985);
+  box-shadow:inset 0 1px 3px rgba(74,36,0,.12)}
 .opt:focus-visible{outline:2px solid var(--saf-d);outline-offset:2px}
 
 .ring{position:relative;width:138px;height:138px;margin:0 auto}
@@ -163,14 +203,23 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
 .lb+.lb{border-top:1px solid var(--line)}
 .lb .pos{width:26px;text-align:center;font:700 14px/1 var(--body);color:var(--tx3)}
 .lb .av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;
-  font:700 13px/1 var(--body);color:#FFF}
+  font:700 13px/1 var(--body);color:#FFF;position:relative;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35), inset 0 -2px 5px rgba(20,27,51,.2),
+    0 1px 2px rgba(20,27,51,.16)}
+.lb .sc{font-variant-numeric:tabular-nums}
+.lb .sc b{font:700 15px/1.25 var(--brand);letter-spacing:-.02em;display:block}
 .lb .nm{flex:1;min-width:0}
 .lb .nm b{display:block;font:500 14.5px/1.3 var(--body)}
 .lb .nm span{font:400 12px/1.3 var(--body);color:var(--tx3)}
 .lb .sc{text-align:right;font:600 13.5px/1.3 var(--body)}
 .lb .sc span{display:block;font:400 11.5px/1.3 var(--body);color:var(--tx3)}
-.me{background:linear-gradient(140deg,var(--saf-soft),var(--surf) 72%);border:1px solid var(--saf-line);
-  border-radius:17px;padding:13px 14px;margin:0 -2px;box-shadow:var(--sh1)}
+.me{position:relative;background:linear-gradient(150deg,#FFF4E6,var(--surf) 78%);border:0;
+  border-radius:18px;padding:15px 15px;margin:0 -3px;box-shadow:var(--sh2)}
+.me::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(170deg,rgba(255,153,51,.85),rgba(255,153,51,.25) 60%,rgba(20,27,51,.08));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.me .pos{font:700 17px/1 var(--brand);color:var(--saf-tx);letter-spacing:-.02em}
 
 @media (prefers-reduced-motion:reduce){.view{animation:none}*{transition:none!important}}
 @media (max-width:460px){
@@ -271,25 +320,24 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
       <div class="logo">
         <svg class="ic l" style="color:var(--navy)"><use href="#i-chakra"/></svg>
         <b>Jankari <em>Jackpot</em></b></div>
-      <span class="chip saf"><svg class="ic s" style="stroke:none"><use href="#i-fire"/></svg>12</span>
+      <span class="chip saf"><svg class="ic s" style="stroke:none"><use href="#i-fire"/></svg>12-day streak</span>
     </div>
     <div class="scroll">
 
-      <div class="card saf">
+      <div class="card saf key">
         <div class="r sp" style="margin-bottom:10px">
           <span class="lab">Quiz starts in</span>
-          <span class="chip saf">8:00 PM</span></div>
+          <span class="chip saf">8:00 pm</span></div>
         <div class="num" style="font-size:60px;color:var(--saf-tx)">07:21</div>
         <div class="sig tall" style="margin:16px 0 18px"><i style="width:28%"></i></div>
         <div style="font:600 17.5px/1.35 var(--brand)">भारतीय संविधान &mdash; मौलिक अधिकार</div>
         <div class="mut" style="font-size:13.5px;margin-top:5px">Fundamental Rights &middot; 10 questions &middot; 6 seconds each</div>
         <div class="r sp" style="border-top:1px solid var(--saf-line);margin-top:17px;padding-top:14px">
           <span class="chip grn"><svg class="ic s"><use href="#i-check"/></svg>Questions ready</span>
-          <span style="font-size:12.5px" class="mut">18,432 playing</span></div>
+          <span style="font-size:12.5px" class="mut">18,432 waiting</span></div>
       </div>
 
-      <button class="btn pri" data-go="wait" style="margin:2px 0 6px">
-        <svg class="ic" style="stroke:none"><use href="#i-bolt"/></svg>Start quiz</button>
+      <button class="btn pri" data-go="wait" style="margin:2px 0 6px">Join the 8 pm quiz</button>
 
       <div class="art" style="height:152px" data-go="learn">
         <svg viewBox="0 0 320 152" preserveAspectRatio="none">
@@ -426,14 +474,15 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
           <div class="c g4" style="flex:1"><span class="num" style="font-size:20px">18,432</span><span class="lab">Players</span></div></div>
       </div>
 
-      <div class="card ink" style="display:flex;gap:13px;align-items:center">
-        <div style="width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;
-             background:var(--navy-soft);color:var(--navy);border:1px solid var(--navy-line)">
-          <svg class="ic"><use href="#i-trophy"/></svg></div>
-        <div class="c g4" style="flex:1;min-width:0">
-          <span style="font:600 14.5px/1.3 var(--body)">You won ₹500</span>
-          <span class="mut" style="font-size:12px">Paid after tomorrow's fair-play check</span></div>
-        <button class="chip ink" style="cursor:pointer" data-go="prizes">Add UPI</button></div>
+      <div class="card key win" style="background:linear-gradient(165deg,var(--grn-soft),var(--surf) 70%)">
+        <div class="r sp" style="align-items:flex-start">
+          <div class="c g4" style="min-width:0">
+            <span class="lab">You won</span>
+            <span class="disp" style="color:var(--grn-tx)"><span class="rupee">&#8377;</span>500</span></div>
+          <svg class="ic l" style="color:var(--grn-tx);opacity:.5;flex:none"><use href="#i-trophy"/></svg></div>
+        <div class="mut" style="font-size:12.5px;margin:12px 0 13px;line-height:1.45">
+          Paid after tomorrow&rsquo;s fair-play check. We need your UPI ID once.</div>
+        <button class="btn pri" style="height:48px;font-size:15px" data-go="prizes">Add UPI ID</button></div>
 
       <div class="r g18" style="border-bottom:1px solid var(--line);padding-bottom:1px">
         <span style="font:600 14.5px/1 var(--body);color:var(--saf-tx);padding:9px 2px 11px;
@@ -485,31 +534,31 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
         <div class="lb"><span class="pos" style="color:var(--saf-tx)">1</span>
           <span class="av" style="background:linear-gradient(140deg,#FFA94D,#E8751A)">RK</span>
           <span class="nm"><b>Rohit K.</b><span>Patna, Bihar</span></span>
-          <span class="sc">10/10<span>21.4s</span></span></div>
+          <span class="sc">10/10<span>19.8s</span></span></div>
         <div class="lb"><span class="pos" style="color:#7C8AA8">2</span>
           <span class="av" style="background:linear-gradient(140deg,#9FB0CC,#6A7B99)">PS</span>
           <span class="nm"><b>Priya S.</b><span>Jaipur, Rajasthan</span></span>
-          <span class="sc">10/10<span>23.8s</span></span></div>
+          <span class="sc">10/10<span>20.3s</span></span></div>
         <div class="lb"><span class="pos" style="color:#A4703F">3</span>
           <span class="av" style="background:linear-gradient(140deg,#C79463,#9A6436)">AM</span>
           <span class="nm"><b>Anjali M.</b><span>Lucknow, UP</span></span>
-          <span class="sc">10/10<span>25.1s</span></span></div>
+          <span class="sc">10/10<span>24.9s</span></span></div>
         <div class="lb"><span class="pos">4</span>
           <span class="av" style="background:#0A2A66">SV</span>
           <span class="nm"><b>Suresh V.</b><span>Nagpur, Maharashtra</span></span>
-          <span class="sc">9/10<span>30.2s</span></span></div>
+          <span class="sc">9/10<span>25.4s</span></span></div>
         <div class="lb"><span class="pos">5</span>
           <span class="av" style="background:#0A2A66">NB</span>
-          <span class="nm"><b>Neha B.</b><span>Indore, MP</span></span>
-          <span class="sc">9/10<span>31.7s</span></span></div>
+          <span class="nm"><b>Neha B.</b><span>Patna, Bihar</span></span>
+          <span class="sc">9/10<span>31.2s</span></span></div>
         <div class="lb"><span class="pos">6</span>
           <span class="av" style="background:#0A2A66">AK</span>
-          <span class="nm"><b>Amit K.</b><span>Ranchi, Jharkhand</span></span>
-          <span class="sc">9/10<span>33.0s</span></span></div>
+          <span class="nm"><b>Amit K.</b><span>Jaipur, Rajasthan</span></span>
+          <span class="sc">9/10<span>31.9s</span></span></div>
         <div class="lb"><span class="pos">7</span>
           <span class="av" style="background:#0A2A66">DS</span>
           <span class="nm"><b>Divya S.</b><span>Kochi, Kerala</span></span>
-          <span class="sc">9/10<span>34.6s</span></span></div>
+          <span class="sc">9/10<span>36.8s</span></span></div>
       </div>
 
       <div class="card">
@@ -566,7 +615,8 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
           <svg class="ic l"><use href="#i-pause"/></svg></button>
         <button class="btn gho" style="width:44px;height:44px;border-radius:50%;padding:0">
           <svg class="ic s"><use href="#i-fwd10"/></svg></button>
-        <span class="chip">1.0&times;</span></div>
+        <button class="chip" style="cursor:pointer;background:none;border-color:transparent;
+          box-shadow:none;font-weight:700;color:var(--tx2)">1.0&times;</button></div>
       <div>
         <div style="font:600 17px/1.35 var(--brand)">मौलिक अधिकार &mdash; भाग III</div>
         <div class="mut" style="font-size:13px;margin-top:4px">Slide 4 of 22 &middot; हिन्दी &middot; SSC CGL</div></div>
@@ -574,10 +624,10 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
         <div class="row"><div class="ib"><svg class="ic s"><use href="#i-dl"/></svg></div>
           <div class="gr"><span class="t">Download for offline</span>
             <span class="s">6 MB &middot; watch without data</span></div>
-          <span class="chip saf">PRO</span></div>
+          <span class="chip pro">Pro</span></div>
         <div class="row"><div class="ib"><svg class="ic s"><use href="#i-doc"/></svg></div>
           <div class="gr"><span class="t">Notes PDF</span><span class="s">4 pages</span></div>
-          <span class="chip saf">PRO</span></div>
+          <span class="chip pro">Pro</span></div>
         <div class="row"><div class="ib"><svg class="ic s"><use href="#i-book"/></svg></div>
           <div class="gr"><span class="t">Practice these questions</span>
             <span class="s">8 questions from this lecture</span></div>
@@ -606,20 +656,20 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
         <div class="row">
           <div class="ib" style="background:var(--saf-soft);color:var(--saf-tx);border-color:var(--saf-line)">
             <svg class="ic s"><use href="#i-trophy"/></svg></div>
-          <div class="gr"><span class="t">₹500</span><span class="s">6 Dec quiz &middot; rank 142</span></div>
+          <div class="gr"><span class="t amt">₹500</span><span class="s">6 Dec quiz &middot; rank 142</span></div>
           <span class="chip saf">Needs details</span></div>
         <div class="row"><div class="ib"><svg class="ic s"><use href="#i-shield"/></svg></div>
-          <div class="gr"><span class="t">₹500</span><span class="s">4 Dec quiz &middot; rank 96</span></div>
+          <div class="gr"><span class="t amt">₹500</span><span class="s">4 Dec quiz &middot; rank 96</span></div>
           <span class="chip">Checking</span></div>
         <div class="row">
           <div class="ib" style="background:var(--grn-soft);color:var(--grn);border-color:var(--grn-line)">
             <svg class="ic s"><use href="#i-check"/></svg></div>
-          <div class="gr"><span class="t">₹1,000</span><span class="s">1 Dec quiz &middot; rank 31</span></div>
+          <div class="gr"><span class="t amt">₹1,000</span><span class="s">1 Dec quiz &middot; rank 31</span></div>
           <span class="chip grn">Paid</span></div>
         <div class="row">
           <div class="ib" style="background:var(--grn-soft);color:var(--grn);border-color:var(--grn-line)">
             <svg class="ic s"><use href="#i-check"/></svg></div>
-          <div class="gr"><span class="t">₹500</span><span class="s">28 Nov &middot; sent to rohit@okaxis</span></div>
+          <div class="gr"><span class="t amt">₹500</span><span class="s">28 Nov &middot; sent to rohit@okaxis</span></div>
           <span class="chip grn">Paid</span></div></div>
       <div class="card flat">
         <div class="mut" style="font-size:12.5px;line-height:1.6">
@@ -640,7 +690,7 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
         <h3 class="scrh" style="font-size:26px;margin-bottom:8px">Learn more, every day</h3>
         <p class="mut" style="margin:0;font-size:14.5px;line-height:1.55">
           The 8 pm quiz and its prizes stay free, always. Pro is for the studying in between.</p></div>
-      <div class="card saf" style="padding:18px">
+      <div class="card saf key" style="padding:18px">
         <div class="r sp" style="margin-bottom:10px">
           <span style="font:600 17px/1 var(--brand)">Monthly</span>
           <span class="chip grn">Save 38%</span></div>
@@ -702,7 +752,7 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
       <div class="c g10 mt" style="padding-bottom:6px">
         <button class="btn pri" data-go="onboard">Continue with Google</button>
         <button class="btn gho" data-go="onboard">Use phone number</button>
-        <button class="btn out" data-go="onboard">Use email</button>
+        <button class="btn txt" data-go="onboard">Use email</button>
         <p class="mut" style="text-align:center;margin:4px 0 0;font-size:11.5px;line-height:1.6">
           By continuing you agree to the Contest rules,<br>Terms and Privacy policy.</p></div>
     </div>
@@ -853,7 +903,7 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
       <div>
         <div class="row"><div class="ib"><svg class="ic s"><use href="#i-chart"/></svg></div>
           <div class="gr"><span class="t">My progress report</span></div>
-          <span class="chip saf">PRO</span></div>
+          <span class="chip pro">Pro</span></div>
         <div class="row" data-go="refer"><div class="ib"><svg class="ic s"><use href="#i-users"/></svg></div>
           <div class="gr"><span class="t">Refer and earn</span><span class="s">3 joined</span></div>
           <svg class="ic" style="color:var(--tx3)"><use href="#i-chev"/></svg></div>
@@ -937,7 +987,7 @@ h3.scrh{font:600 19px/1.25 var(--brand);margin:0}
     <div class="appbar">
       <div class="logo"><svg class="ic l" style="color:var(--navy)"><use href="#i-chakra"/></svg>
         <b>Jankari <em>Jackpot</em></b></div>
-      <span class="chip saf"><svg class="ic s" style="stroke:none"><use href="#i-fire"/></svg>12</span></div>
+      <span class="chip saf"><svg class="ic s" style="stroke:none"><use href="#i-fire"/></svg>12-day streak</span></div>
     <div class="scroll" style="justify-content:center;text-align:center;gap:18px">
       <div style="width:76px;height:76px;border-radius:50%;margin:0 auto;display:grid;place-items:center;
            background:var(--surf2);color:var(--tx3);border:1px solid var(--line)">
