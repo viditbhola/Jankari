@@ -23,6 +23,11 @@ Premium pass 2026-12-23: three materials (card / card.key / card.in), one warm
 light from above expressed as top-edge highlights, a display tier for money and
 scores, and no tinted icon squares. Dark-on-saffron buttons are deliberate:
 white on saffron fails AA.
+Mark (23 Dec 2026): a casino-chip rim - 8 notches, a milled inner ring -
+enclosing a four-petal lotus. Saraswati sits on a lotus, so the mark says
+knowledge and the pot at once. It replaced the Ashoka chakra, which put the
+national emblem on a thing you win money from. Symbol id `#i-token`; the
+chakra survives only as the lecture art, not as the logo.
 
 ## Accepted
 - DARK, app-wide, 23 Dec 2026. Supersedes the earlier "light only" call. The
@@ -41,7 +46,16 @@ white on saffron fails AA.
   data rather than decorating a label. If the counter ever goes static, the
   dot goes with it.
 - `#i-bolt` dropped from the 8 pm button. A bolt promises instant; the quiz is
-  scheduled. Symbol remains in the sprite, unused.
+  scheduled. Dead symbol removed from the sprite 23 Dec, along with
+  `#i-chakra`. `record.js --check` will report both as missing links; both
+  are deliberate.
+- `accent-word` on the wordmark (detector flags it). The gold "Jackpot" is
+  the wordmark, not a generated headline.
+- Casino craft, 23 Dec 2026. Roger Thomas's playground school, not Bill
+  Friedman's maze: pooled light, restraint with gold, struck metal rather
+  than plastic. Explicitly NOT taken: losses disguised as wins, near-miss
+  effects, removed time cues, variable-ratio surprise rewards. The clock, the
+  8 pm window and the closing time stay on screen on purpose.
 
 - The quiz takeover is always dark, overriding the user's theme. Deliberate.
 - Dynamic colour (Android 12+ wallpaper) is OFF — it would dissolve the brand
